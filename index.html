@@ -109,6 +109,40 @@
     background: #000;
   }
   .card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder-box {
+    height: 160px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #cfd8e3, #e9edf2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    border: 1px dashed #aab4c0;
+    margin-bottom: 10px;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 18px 0 26px;
+  }
+  .media-item {
+    background: #fff;
+    border: 1px solid #dde1e6;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .media-caption {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .discovery-block {
+    margin-top: 24px;
+  }
   ul.clean { padding-left: 20px; }
   ul.clean li { margin-bottom: 8px; }
   .timeline-item { border-left: 3px solid var(--gold); padding: 0 0 18px 18px; margin-left: 6px; }
@@ -151,6 +185,7 @@
       <a href="#about">About</a>
       <a href="#goals">Goals</a>
       <a href="#projects">Projects</a>
+      <a href="#discovery">Discovery Project</a>
       <a href="#experience">Experience</a>
       <a href="#resume">Resume</a>
       <a href="#contact">Contact</a>
@@ -245,6 +280,77 @@
         <img src="raspberry_pi.jpg" alt="Raspberry Pi setup">
       </div>
       <p style="margin-top: 14px;">I installed and configured Raspberry Pi OS on a Raspberry Pi 5, set up Wi-Fi hotspot and LAN connectivity, and enabled SSH for remote access. I then wrote Python and Bash scripts to control the hardware and to debug it remotely. This project gave me hands-on experience with the Linux command line and the workflow of embedded development, from flashing an image to running code on hardware.</p>
+    </div>
+  </div>
+</section>
+
+<section id="discovery">
+  <h2>Discovery Project</h2>
+  <div class="inner">
+    <p class="muted">[Discovery Project title / summary line]</p>
+
+    <div class="discovery-block">
+      <h3>The Idea &amp; Starting Pitch</h3>
+      <p>[Draft: Initial idea, pitch, and how you arrived at your final project topic.]</p>
+    </div>
+
+    <div class="discovery-block">
+      <h3>The Process, Wins &amp; Roadblocks</h3>
+      <p>[Draft: Semester progress, key milestones, what went well, and the roadblocks/failures/delays you ran into.]</p>
+
+      <h4>Early Build &amp; Setup Media (Items 1–4)</h4>
+      <div class="media-grid">
+        <div class="media-item">
+          <div class="placeholder-box">[Media 1: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 1]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 2: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 2]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 3: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 3]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 4: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 4]</p>
+        </div>
+      </div>
+
+      <h4>Testing, Troubleshooting &amp; Results Media (Items 5–9)</h4>
+      <div class="media-grid">
+        <div class="media-item">
+          <div class="placeholder-box">[Media 5: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 5]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 6: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 6]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 7: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 7]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 8: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 8]</p>
+        </div>
+        <div class="media-item">
+          <div class="placeholder-box">[Media 9: filename &amp; photo/video]</div>
+          <p class="media-caption">[Caption 9]</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="discovery-block">
+      <h3>ECE Skills Gained</h3>
+      <p>[Draft: Specific ECE technical/engineering skills you developed through this project.]</p>
+    </div>
+
+    <div class="discovery-block">
+      <h3>Final Thoughts &amp; Next Steps</h3>
+      <p>[Draft: Overall experience, whether it reinforced or shifted interest in your threads, and whether you plan to continue it.]</p>
     </div>
   </div>
 </section>
