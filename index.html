@@ -109,6 +109,14 @@
     background: #000;
   }
   .card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; }
+  .media-thumb {
+    height: 160px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    margin-bottom: 10px;
+  }
+  .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .placeholder-box {
     height: 160px;
     border-radius: 6px;
@@ -297,25 +305,34 @@
 
     <div class="discovery-block">
       <h3>The Process, Wins &amp; Roadblocks</h3>
-      <p>[Draft: Semester progress, key milestones, what went well, and the roadblocks/failures/delays you ran into.]</p>
+      <p>Early in the semester, I got the Raspberry Pi to boot up, but when I came back later to finish the project, it wouldn't turn on at all. That forced me to open Raspberry Pi Imager and re flash the board with fresh data. Even after re flashing, I had to write to the Pi twice because the first flash didn't save my mobile hotspot credentials properly, so it couldn't connect to my computer over SSH. Wiping and reflashing a second time, and getting that SSH link working was a major milestone that unblocked the rest of the build.</p>
+      <p>Once the Pi and my laptop were talking over SSH, the data streaming script worked right out of the box, sending sensor readings across to my computer immediately. Building the maze in Pygame also came together quickly since I already had experience with it. The main snag during testing was gyroscope behavior since tilting forward and back moved the ball across the screen fine, but left and right movement was unreliable and made the ball glitch or jump straight through maze walls. Switching the input pipeline from gyroscope data to accelerometer data solved that issue and gave me much steadier control in the maze.</p>
 
       <h4>Early Build &amp; Setup Media (Items 1–4)</h4>
       <div class="media-grid">
         <div class="media-item">
-          <div class="placeholder-box">[Media 1: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 1]</p>
+          <div class="media-thumb">
+            <img src="raspberry_pi_2.jpg" alt="Early Raspberry Pi setup">
+          </div>
+          <p class="media-caption">Early Raspberry Pi board setup from earlier in the semester.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 2: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 2]</p>
+          <div class="media-thumb">
+            <img src="pi_board_turns_on_again.JPG" alt="Raspberry Pi powering back on">
+          </div>
+          <p class="media-caption">Getting the Raspberry Pi board powered back on when returning to the project.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 3: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 3]</p>
+          <div class="media-thumb">
+            <img src="writing_to_pi_board.JPG" alt="Writing image to Raspberry Pi board">
+          </div>
+          <p class="media-caption">Writing fresh image data to the Raspberry Pi board with the imager tool.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 4: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 4]</p>
+          <div class="media-thumb">
+            <img src="ssh_to_computer_and_connect.JPG" alt="SSH connection to computer">
+          </div>
+          <p class="media-caption">Establishing the SSH connection from the Raspberry Pi to my computer.</p>
         </div>
       </div>
 
