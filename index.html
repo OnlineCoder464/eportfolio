@@ -287,11 +287,12 @@
 <section id="discovery">
   <h2>Discovery Project</h2>
   <div class="inner">
-    <p class="muted">[Discovery Project title / summary line]</p>
+    <p class="muted">Raspberry Pi Sense HAT Motion Controller for a Ball in a Maze Game</p>
 
     <div class="discovery-block">
       <h3>The Idea &amp; Starting Pitch</h3>
-      <p>[Draft: Initial idea, pitch, and how you arrived at your final project topic.]</p>
+      <p>My initial pitch was to get motion data from a Sense HAT that was mounted onto my Raspberry Pi, then send that data over an SSH connection to my computer, and use it as a physical game controller, like the Wii. Early on, I tossed around ideas like steering a player in Minecraft as they fly with the elytra or guiding a character or object through a game with live motion input. My goal for the prototype was to prove I could stream live sensor data from the Pi to my computer and translate physical tilts into responsive movement.</p>
+      <p>As I thought and worked through the hardware problems, it became clear that a gyroscope alone is pretty finicky and unreliable when you need quick or intense movement, so that ruled out something like flying a Minecraft elytra, which needs precise movement. That pushed me toward a much better fit, which was a simple ball in a maze game. Guiding a ball only needs straightforward directional tilt, and leaning on the accelerometer gave me a cleaner, less glitchy way to capture up, down, left, and right movement over the connection.</p>
     </div>
 
     <div class="discovery-block">
