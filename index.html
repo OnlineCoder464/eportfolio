@@ -116,26 +116,12 @@
     background: #000;
     margin-bottom: 10px;
   }
-  .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .placeholder-box {
-    height: 160px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, #cfd8e3, #e9edf2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px;
-    color: var(--muted);
-    font-size: 14px;
-    border: 1px dashed #aab4c0;
-    margin-bottom: 10px;
-  }
+  .media-thumb img, .media-thumb video { width: 100%; height: 100%; object-fit: cover; }
   .media-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 18px;
-    margin: 18px 0 26px;
+    margin: 22px 0 26px;
   }
   .media-item {
     background: #fff;
@@ -308,7 +294,6 @@
       <p>Early in the semester, I got the Raspberry Pi to boot up, but when I came back later to finish the project, it wouldn't turn on at all. That forced me to open Raspberry Pi Imager and re flash the board with fresh data. Even after re flashing, I had to write to the Pi twice because the first flash didn't save my mobile hotspot credentials properly, so it couldn't connect to my computer over SSH. Wiping and reflashing a second time, and getting that SSH link working was a major milestone that unblocked the rest of the build.</p>
       <p>Once the Pi and my laptop were talking over SSH, the data streaming script worked right out of the box, sending sensor readings across to my computer immediately. Building the maze in Pygame also came together quickly since I already had experience with it. The main snag during testing was gyroscope behavior since tilting forward and back moved the ball across the screen fine, but left and right movement was unreliable and made the ball glitch or jump straight through maze walls. Switching the input pipeline from gyroscope data to accelerometer data solved that issue and gave me much steadier control in the maze.</p>
 
-      <h4>Early Build &amp; Setup Media (Items 1–4)</h4>
       <div class="media-grid">
         <div class="media-item">
           <div class="media-thumb">
@@ -334,29 +319,35 @@
           </div>
           <p class="media-caption">Establishing the SSH connection from the Raspberry Pi to my computer.</p>
         </div>
-      </div>
-
-      <h4>Testing, Troubleshooting &amp; Results Media (Items 5–9)</h4>
-      <div class="media-grid">
         <div class="media-item">
-          <div class="placeholder-box">[Media 5: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 5]</p>
+          <div class="media-thumb">
+            <img src="recieve_pitch_data_code.JPG" alt="Code receiving pitch data">
+          </div>
+          <p class="media-caption">Code for receiving pitch data from the Sense HAT.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 6: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 6]</p>
+          <div class="media-thumb">
+            <img src="recieving_rotation_data.JPG" alt="Receiving rotation data">
+          </div>
+          <p class="media-caption">Testing and receiving rotation data from the sensor.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 7: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 7]</p>
+          <div class="media-thumb">
+            <img src="the%20actual_maze_using_pygame.JPG" alt="Ball in a maze built in Pygame">
+          </div>
+          <p class="media-caption">The maze game built in Pygame for testing motion input.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 8: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 8]</p>
+          <div class="media-thumb">
+            <video src="recieving_pi_gyro_data_live.MOV" muted playsinline controls></video>
+          </div>
+          <p class="media-caption">Live capture of receiving gyroscope data from the Raspberry Pi.</p>
         </div>
         <div class="media-item">
-          <div class="placeholder-box">[Media 9: filename &amp; photo/video]</div>
-          <p class="media-caption">[Caption 9]</p>
+          <div class="media-thumb">
+            <video src="final_result.MOV" muted playsinline controls></video>
+          </div>
+          <p class="media-caption">Final working result controlling the ball in the maze.</p>
         </div>
       </div>
     </div>
