@@ -117,7 +117,7 @@
     background: #000;
     margin-bottom: 10px;
   }
-  .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .media-thumb img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
   .media-thumb video { width: 100%; height: 100%; object-fit: contain; }
   .media-grid {
     display: grid;
@@ -138,6 +138,57 @@
   }
   .discovery-block {
     margin-top: 24px;
+  }
+  .photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .photo-modal.open {
+    display: flex;
+  }
+  .photo-modal-content {
+    position: relative;
+    max-width: 92vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .photo-modal img {
+    max-width: 92vw;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  }
+  .photo-modal-caption {
+    color: #fff;
+    margin-top: 12px;
+    font-size: 15px;
+    text-align: center;
+    max-width: 720px;
+  }
+  .photo-modal-close {
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+    font-size: 24px;
+    line-height: 1;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .photo-modal-close:hover {
+    background: rgba(255, 255, 255, 0.28);
   }
   ul.clean { padding-left: 20px; }
   ul.clean li { margin-bottom: 8px; }
@@ -366,6 +417,14 @@
   </div>
 </section>
 
+<div class="photo-modal" id="discoveryPhotoModal" aria-hidden="true">
+  <button type="button" class="photo-modal-close" id="discoveryPhotoClose" aria-label="Close full-screen photo">&times;</button>
+  <div class="photo-modal-content">
+    <img id="discoveryPhotoImg" src="" alt="">
+    <p class="photo-modal-caption" id="discoveryPhotoCaption"></p>
+  </div>
+</div>
+
 <section id="experience">
   <h2>Experience</h2>
   <div class="timeline-item">
@@ -424,6 +483,50 @@
 <footer>
   &copy; 2026 James Harrell IV. Built as part of the ECE ePortfolio assignment.
 </footer>
+
+<script>
+  (function () {
+    const modal = document.getElementById("discoveryPhotoModal");
+    const modalImg = document.getElementById("discoveryPhotoImg");
+    const modalCaption = document.getElementById("discoveryPhotoCaption");
+    const closeBtn = document.getElementById("discoveryPhotoClose");
+    const discoveryPhotos = document.querySelectorAll("#discovery .media-item .media-thumb img");
+
+    function openModal(imgEl) {
+      const item = imgEl.closest(".media-item");
+      const captionEl = item ? item.querySelector(".media-caption") : null;
+      modalImg.src = imgEl.currentSrc || imgEl.src;
+      modalImg.alt = imgEl.alt || "";
+      modalCaption.textContent = captionEl ? captionEl.textContent : "";
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modalImg.src = "";
+    }
+
+    discoveryPhotos.forEach((imgEl) => {
+      imgEl.addEventListener("click", () => openModal(imgEl));
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>
